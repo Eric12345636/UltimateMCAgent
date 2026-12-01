@@ -3,7 +3,12 @@
 代码在：`https://github.com/laisweet/UltimateMCAgent`  
 分支：`harness-syncraft-w7900d`  
 
-直连 GitHub 慢时，**一律用镜像**。准备好：offline 密码、角色名 `Eyjafjalla`。
+直连 GitHub 慢时，**一律用镜像**。
+
+准备：
+
+- **测试服 syncraft**：角色 `Eyjafjalla`；密码 = 本机 offline `config.json` 的 `auth.password`
+- **正式赛**：正式 Bot 角色 **`Eyjafjalla`**；密码 = 皮肤站密码（只放环境变量，勿提交 git）
 
 ---
 
@@ -143,6 +148,37 @@ python3 -m harness harness/examples/competition.w7900d.syncraft.json --allow-any
 tmux ls
 ls -lt ~/mc-agent/runs/harness_w7900d/
 ```
+
+---
+
+## 7. 正式赛（Bot = Eyjafjalla）
+
+裁判公布 HTTPS `api` 后，卡机**不必**再自建连 syncraft 的 API；Harness 直连裁判。
+
+```bash
+cd ~/mc-agent
+cp harness/examples/competition.formal.example.json my_formal.json
+nano my_formal.json
+```
+
+只改 `"api"` 为裁判地址；`"username"` 保持 `Eyjafjalla`。保存退出。
+
+```bash
+cd ~/mc-agent
+tmux new -s harness-compete
+```
+
+tmux 内：
+
+```bash
+cd ~/mc-agent
+export PYTHONPATH="$HOME/mc-agent:$HOME/mc-agent/planner"
+export MC_AGENT_USER='Eyjafjalla'
+export MC_AGENT_PASSWORD='皮肤站密码'
+python3 -m harness my_formal.json
+```
+
+正式赛**不要**加 `--allow-any-gamemode`（需 `ready` 且 `survival`）。
 
 ---
 

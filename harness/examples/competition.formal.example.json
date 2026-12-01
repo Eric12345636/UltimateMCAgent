@@ -1,0 +1,17 @@
+{
+  "api": "https://REPLACE_JUDGE_API/api/v1",
+  "username": "Eyjafjalla",
+  "durationSeconds": 28800,
+  "maxSteps": 50000,
+  "readyTimeoutS": 300,
+  "backend": "api",
+  "outDir": "runs/harness_formal",
+  "rules": "RULES.md",
+  "largeIsland": true,
+  "model": {
+    "policy": "rules",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "model": "mc-14b",
+    "apiKey": "EMPTY"
+  }
+}
