@@ -1,54 +1,65 @@
-# W7900D 上执行（仅卡机步骤）
+# W7900D 上执行（仅卡机步骤 · 走镜像）
 
-本机已把代码推进 GitHub fork：`https://github.com/laisweet/UltimateMCAgent`  
+代码在：`https://github.com/laisweet/UltimateMCAgent`  
 分支：`harness-syncraft-w7900d`  
 
-你在 W7900D **Console** 里按顺序执行下面命令即可（前面的打包/上传本机已做完）。
+直连 GitHub 慢时，**一律用镜像**（下面默认镜像；若某镜像挂了，换附录备用）。
 
-准备好：**offline 密码**（与本机 `mc-agent-api/config.json` 的 `auth.password` 相同）、角色名 `Eyjafjalla`。
+准备好：offline 密码、角色名 `Eyjafjalla`。
 
 ---
 
-## 1. 克隆仓库
+## 1. 用镜像克隆
 
 ```bash
 sudo -i
 cd ~
-git clone -b harness-syncraft-w7900d --depth 1 https://github.com/laisweet/UltimateMCAgent.git mc-agent
+
+# 默认镜像（gitclone）
+git clone -b harness-syncraft-w7900d --depth 1 \
+  https://gitclone.com/github.com/laisweet/UltimateMCAgent.git mc-agent
+
 cd ~/mc-agent
 ls harness actor planner perceiver tripartite RULES.md mc-agent-api
 ```
 
-若 `git` 提示未安装：先装 git，再重跑本步。
+若报错/超时，依次试：
+
+```bash
+# 备用 1
+git clone -b harness-syncraft-w7900d --depth 1 \
+  https://ghfast.top/https://github.com/laisweet/UltimateMCAgent.git mc-agent
+
+# 备用 2
+git clone -b harness-syncraft-w7900d --depth 1 \
+  https://gh-proxy.com/https://github.com/laisweet/UltimateMCAgent.git mc-agent
+```
 
 ---
 
-## 2. 安装 Node 依赖并写 API 配置
+## 2. npm 走国内源并安装
 
 ```bash
 node -v
 npm -v
 cd ~/mc-agent/mc-agent-api
-npm install
+
+# 本项目目录使用 npmmirror（不改全局也行）
+npm install --registry=https://registry.npmmirror.com
+
 cp config.syncraft.example.json config.json
-```
-
-编辑密码（把 `CHANGE_ME` 换成你的 offline 密码）：
-
-```bash
 nano config.json
 ```
 
-确认这几项后保存（`Ctrl+O` 回车，`Ctrl+X`）：
+把 `auth.password` 改成你的密码；确认：
 
 - `minecraft.host` = `syncraft.ericzh.xyz`
 - `minecraft.port` = `25565`
 - `http.host` = `127.0.0.1`
 - `http.port` = `18900`
-- `auth.password` = 你的密码（不是 `CHANGE_ME`）
 - `allowedUsers` 含 `Eyjafjalla`
 
-快速检查：
+保存：`Ctrl+O` 回车，`Ctrl+X`。
 
 ```bash
 python3 - <<'PY'
@@ -70,23 +81,19 @@ cd ~/mc-agent/mc-agent-api
 tmux new -s mc-api
 ```
 
-在 tmux 里：
+tmux 内：
 
 ```bash
 cd ~/mc-agent/mc-agent-api
 npm start
 ```
 
-看到监听 `18900` 后：`Ctrl+B`，再按 `D`。
-
-探活：
+见 `18900` 后：`Ctrl+B`，再 `D`。
 
 ```bash
 tmux ls
 curl -sS -m 5 -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18900/api/v1/status || echo fail
 ```
-
-不是 `Connection refused` 即可继续。
 
 ---
 
@@ -97,7 +104,7 @@ cd ~/mc-agent
 tmux new -s harness-compete
 ```
 
-在新 tmux 里（**必须再 export 一次**）：
+tmux 内：
 
 ```bash
 cd ~/mc-agent
@@ -107,8 +114,7 @@ export MC_AGENT_PASSWORD='这里填与 config.json 相同的密码'
 python3 -m harness harness/examples/competition.w7900d.syncraft.json --allow-any-gamemode
 ```
 
-期望日志顺序：`login_ok` → `ready` → `subgoal` → `step`  
-正常后：`Ctrl+B`，再 `D`。
+期望：`login_ok` → `ready` → `step`。然后 `Ctrl+B`，`D`。
 
 ---
 
@@ -117,29 +123,27 @@ python3 -m harness harness/examples/competition.w7900d.syncraft.json --allow-any
 ```bash
 tmux ls
 ls -lt ~/mc-agent/runs/harness_w7900d/
-LATEST=$(ls -t ~/mc-agent/runs/harness_w7900d/traj_*.jsonl | head -1)
-tail -n 5 "$LATEST"
 ```
-
-应有 `mc-api`、`harness-compete`，且 jsonl 非空。
 
 ---
 
-## 常用
+## 更新代码（也走镜像）
 
 ```bash
-# 看日志
-tmux attach -t harness-compete    # 脱离: Ctrl+B D
-tmux attach -t mc-api
-
-# 停止
-tmux kill-session -t harness-compete
-tmux kill-session -t mc-api
-
-# 更新代码后
 cd ~/mc-agent
+git remote set-url origin https://gitclone.com/github.com/laisweet/UltimateMCAgent.git
 git fetch origin
 git checkout harness-syncraft-w7900d
-git pull --ff-only
-# 再按需重启 tmux 里的 npm start / harness
+git pull --ff-only origin harness-syncraft-w7900d
 ```
+
+---
+
+## 附录：镜像速查
+
+| 用途 | 地址 |
+|---|---|
+| git 默认 | `https://gitclone.com/github.com/laisweet/UltimateMCAgent.git` |
+| git 备用 | `https://ghfast.top/https://github.com/laisweet/UltimateMCAgent.git` |
+| git 备用 | `https://gh-proxy.com/https://github.com/laisweet/UltimateMCAgent.git` |
+| npm | `https://registry.npmmirror.com` |
