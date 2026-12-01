@@ -1,0 +1,83 @@
+{
+  "seed": 42,
+  "completed_only": true,
+  "success_only": true,
+  "roles": [
+    "actor"
+  ],
+  "sources": [
+    "runs\\actor_iron_clean\\mock_iron_114.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_107.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_134.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_021.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_100.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_104.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_135.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_138.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_119.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_103.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_009.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_117.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_125.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_128.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_113.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_139.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_000.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_105.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_130.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_001.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_112.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_020.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_126.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_106.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_122.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_108.jsonl",
+    "runs\\actor_iron_clean\\api_iron_428.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_109.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_132.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_102.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_115.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_120.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_110.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_022.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_123.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_116.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_133.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_023.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_129.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_137.jsonl",
+    "runs\\actor_iron_clean\\api_iron_510.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_111.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_121.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_005.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_118.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_127.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_006.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_136.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_008.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_024.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_025.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_101.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_131.jsonl",
+    "runs\\actor_iron_clean\\api_iron_502.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_007.jsonl",
+    "runs\\actor_iron_clean\\mock_iron_124.jsonl"
+  ],
+  "skipped": {
+    "incomplete": 0,
+    "failed": 0,
+    "empty_actor": 0,
+    "ungrounded": 0,
+    "grounded_injected": 4993
+  },
+  "actor": {
+    "train": {
+      "episodes": 45,
+      "examples": 8391
+    },
+    "valid": {
+      "episodes": 11,
+      "examples": 2280
+    }
+  }
+}

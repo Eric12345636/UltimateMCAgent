@@ -1,0 +1,5 @@
+{
+  "reason": "场景中有橡木，先挖原木",
+  "action": "dig",
+  "args": { "pos": [18, 65, 2], "collect": true }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tripartite/actor_action/v1",
+  "title": "actor_action/v1",
+  "type": "object",
+  "required": ["reason", "action", "args"],
+  "additionalProperties": false,
+  "properties": {
+    "reason": { "type": "string", "maxLength": 400 },
+    "action": { "type": "string", "minLength": 1 },
+    "args": { "type": "object" }
+  }
+}

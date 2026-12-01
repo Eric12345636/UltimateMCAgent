@@ -1,0 +1,47 @@
+{
+  "schema": "scene/v1",
+  "rev": 3,
+  "updated_at": "2026-11-21T00:00:00Z",
+  "freshness": {
+    "full_perceive_at": "2026-11-21T00:00:00Z",
+    "patch_at": "2026-11-21T00:00:05Z",
+    "stale": false
+  },
+  "self": {
+    "pos": [10.0, 64.0, 0.0],
+    "dim": "overworld",
+    "health": 20,
+    "food": 18,
+    "oxygen": 20,
+    "ready": true,
+    "on_ground": true,
+    "hand": null,
+    "empty_slots": 34
+  },
+  "inventory": { "oak_log": 1 },
+  "threat": { "level": "safe", "nearest": null },
+  "pois": [
+    {
+      "id": "poi_0",
+      "kind": "resource_cluster",
+      "label": "oak_log_cluster",
+      "items": ["oak_log"],
+      "anchor": [18.0, 65.0, 2.0],
+      "dist": 8.2,
+      "confidence": 1.0,
+      "source": "perceive_from_api"
+    }
+  ],
+  "candidates": {
+    "blocks": [
+      { "id": "b0", "name": "oak_log", "pos": [18, 65, 2], "dist": 8.1, "poi": "poi_0" },
+      { "id": "b1", "name": "oak_log", "pos": [18, 66, 2], "dist": 8.3, "poi": "poi_0" }
+    ],
+    "entities": [],
+    "recipes": [
+      { "id": "r0", "item": "oak_planks", "feasible": true },
+      { "id": "r1", "item": "crafting_table", "feasible": false, "missing": ["oak_planks"] }
+    ]
+  },
+  "memory": { "known_types": ["oak_log", "dirt", "grass_block"], "last_explore": null }
+}

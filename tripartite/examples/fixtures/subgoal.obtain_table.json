@@ -1,0 +1,17 @@
+{
+  "schema": "subgoal/v1",
+  "subgoal_id": "sg_example_1",
+  "rev": 0,
+  "parent": { "type": "advancement", "id": "story/iron_tools" },
+  "intent": "obtain",
+  "target": { "kind": "item", "name": "crafting_table", "count": 1 },
+  "done_when": { "inventory_gte": { "crafting_table": 1 } },
+  "fail_when": ["dead", "timeout", "no_progress"],
+  "budget": { "timeout_s": 120, "no_progress_s": 45, "max_actions": 40 },
+  "hints": {
+    "allowed_actions": ["status", "inventory", "find_blocks", "move_to", "dig", "craft"],
+    "prefer": ["craft"],
+    "avoid": ["attack"]
+  },
+  "context": { "reason": "铁镐依赖链：缺工作台" }
+}

@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "completed_only": true,
+  "roles": [
+    "actor"
+  ],
+  "actor": {
+    "train": {
+      "episodes": 74,
+      "examples": 1556
+    },
+    "valid": {
+      "episodes": 18,
+      "examples": 301
+    }
+  }
+}

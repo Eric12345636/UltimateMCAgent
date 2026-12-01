@@ -1,0 +1,266 @@
+{
+  "focus": {"type": "advancement", "id": "story/iron_tools"},
+  "milestones": [
+    {
+      "id": "have_logs",
+      "requires": [],
+      "inventory_need": {"oak_log": 3},
+      "resource_hints": ["oak_log"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "item", "name": "oak_log", "count": 3},
+        "done_when": {"inventory_gte": {"oak_log": 3}},
+        "fail_when": ["dead", "timeout", "no_progress", "unreachable"],
+        "budget": {"timeout_s": 180, "no_progress_s": 60, "max_actions": 80},
+        "hints": {
+          "allowed_actions": ["status", "inventory", "find_blocks", "move_to", "dig"],
+          "prefer": ["dig"],
+          "notes": "Prefer oak_log_cluster POI from Scene"
+        },
+        "context": {"reason": "铁工具链：采集原木"}
+      },
+      "explore_fallback": {
+        "intent": "explore",
+        "target": {"kind": "structure", "label": "oak_log_cluster"},
+        "done_when": {"custom_flag": "found_oak_log_cluster"},
+        "fail_when": ["dead", "timeout", "no_progress"],
+        "budget": {"timeout_s": 120, "no_progress_s": 45, "max_actions": 40},
+        "hints": {"prefer": ["find_blocks", "move_to"], "notes": "structure.label must match Perceiver POI"},
+        "context": {"reason": "附近无原木 POI，先探索"}
+      }
+    },
+    {
+      "id": "have_planks",
+      "requires": ["have_logs"],
+      "inventory_need": {"oak_planks": 4},
+      "resource_hints": ["oak_log", "oak_planks"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "item", "name": "oak_planks", "count": 4},
+        "done_when": {"inventory_gte": {"oak_planks": 4}},
+        "fail_when": ["dead", "timeout", "no_progress", "missing_precondition"],
+        "budget": {"timeout_s": 90, "no_progress_s": 40, "max_actions": 30},
+        "hints": {
+          "allowed_actions": ["status", "inventory", "craft"],
+          "prefer": ["craft"],
+          "notes": "1 oak_log -> 4 oak_planks"
+        },
+        "context": {"reason": "铁工具链：合成木板"}
+      }
+    },
+    {
+      "id": "have_crafting_table",
+      "requires": ["have_planks"],
+      "inventory_need": {"crafting_table": 1},
+      "resource_hints": ["oak_planks", "crafting_table"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "item", "name": "crafting_table", "count": 1},
+        "done_when": {"inventory_gte": {"crafting_table": 1}},
+        "fail_when": ["dead", "timeout", "no_progress", "missing_precondition"],
+        "budget": {"timeout_s": 120, "no_progress_s": 45, "max_actions": 40},
+        "hints": {
+          "allowed_actions": ["status", "inventory", "craft", "find_blocks", "move_to"],
+          "prefer": ["craft"],
+          "avoid": ["attack"]
+        },
+        "context": {"reason": "铁工具链：缺工作台"}
+      },
+      "alt_structure": {
+        "intent": "interact",
+        "target": {"kind": "structure", "label": "crafting_table"},
+        "done_when": {"custom_flag": "used_world_crafting_table"},
+        "fail_when": ["dead", "timeout", "no_progress", "unreachable"],
+        "budget": {"timeout_s": 90, "no_progress_s": 40, "max_actions": 30},
+        "hints": {"prefer": ["move_to"], "notes": "World crafting_table POI"},
+        "context": {"reason": "世界已有工作台，直接使用"}
+      }
+    },
+    {
+      "id": "have_sticks",
+      "requires": ["have_planks"],
+      "inventory_need": {"stick": 2},
+      "resource_hints": ["oak_planks", "stick"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "item", "name": "stick", "count": 2},
+        "done_when": {"inventory_gte": {"stick": 2}},
+        "fail_when": ["dead", "timeout", "no_progress", "missing_precondition"],
+        "budget": {"timeout_s": 60, "no_progress_s": 30, "max_actions": 20},
+        "hints": {"prefer": ["craft"], "notes": "2 oak_planks -> 4 sticks"},
+        "context": {"reason": "铁工具链：合成木棍"}
+      }
+    },
+    {
+      "id": "have_wooden_pickaxe",
+      "requires": ["have_crafting_table", "have_sticks", "have_planks"],
+      "inventory_need": {"wooden_pickaxe": 1},
+      "resource_hints": ["oak_planks", "stick"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "recipe", "name": "wooden_pickaxe", "count": 1},
+        "done_when": {"inventory_gte": {"wooden_pickaxe": 1}},
+        "fail_when": ["dead", "timeout", "no_progress", "missing_precondition"],
+        "budget": {"timeout_s": 120, "no_progress_s": 45, "max_actions": 40},
+        "hints": {
+          "prefer": ["craft"],
+          "allowed_actions": ["status", "inventory", "craft", "move_to", "place_block"]
+        },
+        "context": {"reason": "铁工具链：木镐便于挖石"}
+      }
+    },
+    {
+      "id": "have_cobblestone",
+      "requires": ["have_wooden_pickaxe"],
+      "inventory_need": {"cobblestone": 8},
+      "resource_hints": ["stone", "cobblestone"],
+      "subgoal": {
+        "intent": "mine",
+        "target": {"kind": "block", "names": ["stone", "cobblestone"], "count": 8},
+        "done_when": {"inventory_gte": {"cobblestone": 8}},
+        "fail_when": ["dead", "timeout", "no_progress", "unreachable", "missing_precondition"],
+        "budget": {"timeout_s": 240, "no_progress_s": 60, "max_actions": 100},
+        "hints": {
+          "prefer": ["dig", "move_to", "find_blocks"],
+          "notes": "Prefer stone_cluster POI"
+        },
+        "context": {"reason": "铁工具链：采集圆石"}
+      },
+      "explore_fallback": {
+        "intent": "explore",
+        "target": {"kind": "structure", "label": "stone_cluster"},
+        "done_when": {"custom_flag": "found_stone_cluster"},
+        "fail_when": ["dead", "timeout", "no_progress"],
+        "budget": {"timeout_s": 120, "no_progress_s": 45, "max_actions": 40},
+        "hints": {"prefer": ["find_blocks", "move_to"]},
+        "context": {"reason": "附近无石块 POI，先探索"}
+      }
+    },
+    {
+      "id": "have_stone_pickaxe",
+      "requires": ["have_crafting_table", "have_sticks", "have_cobblestone"],
+      "inventory_need": {"stone_pickaxe": 1},
+      "resource_hints": ["cobblestone", "stick"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "item", "name": "stone_pickaxe", "count": 1},
+        "done_when": {"inventory_gte": {"stone_pickaxe": 1}},
+        "fail_when": ["dead", "timeout", "no_progress", "missing_precondition"],
+        "budget": {"timeout_s": 120, "no_progress_s": 45, "max_actions": 40},
+        "hints": {"prefer": ["craft"]},
+        "context": {"reason": "铁工具链：石镐（可挖铁矿）"}
+      }
+    },
+    {
+      "id": "have_furnace",
+      "requires": ["have_cobblestone", "have_crafting_table"],
+      "inventory_need": {"furnace": 1},
+      "resource_hints": ["cobblestone", "furnace"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "item", "name": "furnace", "count": 1},
+        "done_when": {"inventory_gte": {"furnace": 1}},
+        "fail_when": ["dead", "timeout", "no_progress", "missing_precondition"],
+        "budget": {"timeout_s": 120, "no_progress_s": 45, "max_actions": 40},
+        "hints": {"prefer": ["craft"]},
+        "context": {"reason": "铁工具链：熔炉"}
+      },
+      "alt_structure": {
+        "intent": "interact",
+        "target": {"kind": "structure", "label": "furnace"},
+        "done_when": {"custom_flag": "used_world_furnace"},
+        "fail_when": ["dead", "timeout", "no_progress", "unreachable"],
+        "budget": {"timeout_s": 90, "no_progress_s": 40, "max_actions": 30},
+        "hints": {"prefer": ["move_to"]},
+        "context": {"reason": "世界已有熔炉"}
+      }
+    },
+    {
+      "id": "have_iron_ore",
+      "requires": ["have_stone_pickaxe"],
+      "inventory_need": {"raw_iron": 3},
+      "resource_hints": ["iron_ore", "raw_iron"],
+      "subgoal": {
+        "intent": "mine",
+        "target": {"kind": "block", "names": ["iron_ore", "deepslate_iron_ore"], "count": 3},
+        "done_when": {"inventory_gte": {"raw_iron": 3}},
+        "fail_when": ["dead", "timeout", "no_progress", "unreachable", "missing_precondition"],
+        "budget": {"timeout_s": 360, "no_progress_s": 90, "max_actions": 150},
+        "hints": {
+          "prefer": ["dig", "find_blocks", "move_to"],
+          "notes": "Prefer ore_vein POI (iron)"
+        },
+        "context": {"reason": "铁工具链：挖铁矿"}
+      },
+      "explore_fallback": {
+        "intent": "explore",
+        "target": {"kind": "structure", "label": "ore_vein"},
+        "done_when": {"custom_flag": "found_ore_vein"},
+        "fail_when": ["dead", "timeout", "no_progress"],
+        "budget": {"timeout_s": 180, "no_progress_s": 60, "max_actions": 60},
+        "hints": {"prefer": ["find_blocks", "move_to"]},
+        "context": {"reason": "附近无矿脉 POI，先探索"}
+      }
+    },
+    {
+      "id": "have_fuel",
+      "requires": ["have_furnace"],
+      "inventory_need": {"coal": 1},
+      "resource_hints": ["coal", "coal_ore", "oak_log"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "item", "name": "coal", "count": 1},
+        "done_when": {"any": [{"inventory_gte": {"coal": 1}}, {"inventory_gte": {"charcoal": 1}}]},
+        "fail_when": ["dead", "timeout", "no_progress"],
+        "budget": {"timeout_s": 180, "no_progress_s": 60, "max_actions": 80},
+        "hints": {"prefer": ["dig", "find_blocks"], "notes": "coal or charcoal as fuel"},
+        "context": {"reason": "铁工具链：燃料"}
+      }
+    },
+    {
+      "id": "have_iron_ingot",
+      "requires": ["have_furnace", "have_iron_ore", "have_fuel"],
+      "inventory_need": {"iron_ingot": 3},
+      "resource_hints": ["raw_iron", "iron_ingot", "coal"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "procedure", "name": "smelt_in_furnace"},
+        "done_when": {"inventory_gte": {"iron_ingot": 3}},
+        "fail_when": ["dead", "timeout", "no_progress", "missing_precondition"],
+        "budget": {"timeout_s": 240, "no_progress_s": 90, "max_actions": 60},
+        "hints": {"prefer": ["smelt_in_furnace"], "notes": "Harness procedure whitelist"},
+        "context": {"reason": "铁工具链：冶炼铁锭"}
+      }
+    },
+    {
+      "id": "have_iron_pickaxe",
+      "requires": ["have_crafting_table", "have_sticks", "have_iron_ingot"],
+      "inventory_need": {"iron_pickaxe": 1},
+      "resource_hints": ["iron_ingot", "stick"],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "item", "name": "iron_pickaxe", "count": 1},
+        "done_when": {"inventory_gte": {"iron_pickaxe": 1}},
+        "fail_when": ["dead", "timeout", "no_progress", "missing_precondition"],
+        "budget": {"timeout_s": 120, "no_progress_s": 45, "max_actions": 40},
+        "hints": {"prefer": ["craft"]},
+        "context": {"reason": "铁工具链：铁镐（完成 story/iron_tools 前置）"}
+      }
+    },
+    {
+      "id": "advancement_iron_tools",
+      "requires": ["have_iron_pickaxe"],
+      "inventory_need": {},
+      "resource_hints": [],
+      "subgoal": {
+        "intent": "obtain",
+        "target": {"kind": "advancement", "id": "story/iron_tools"},
+        "done_when": {"advancement_done": "story/iron_tools"},
+        "fail_when": ["dead", "timeout", "no_progress"],
+        "budget": {"timeout_s": 60, "no_progress_s": 30, "max_actions": 10},
+        "hints": {"notes": "Final check; usually auto-granted with iron pickaxe"},
+        "context": {"reason": "确认成就 story/iron_tools"}
+      }
+    }
+  ]
+}

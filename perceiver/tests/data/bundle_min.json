@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-11-28T04:00:00Z",
+  "radius": 24,
+  "status": {
+    "pos": [10.0, 64.0, 0.0],
+    "dimension": "overworld",
+    "health": 20,
+    "food": 18,
+    "oxygen": 20,
+    "on_ground": true,
+    "ready": true,
+    "held": {"name": "oak_log", "count": 1, "slot": 36}
+  },
+  "inventory": {"oak_log": 1},
+  "inventory_raw": {
+    "items": [{"name": "oak_log", "count": 1, "slot": 36}],
+    "armor": {"head": null, "chest": null, "legs": null, "feet": null},
+    "offhand": null,
+    "held": {"name": "oak_log", "count": 1, "slot": 36},
+    "empty_slots": 35
+  },
+  "summary": {
+    "radius": 24,
+    "scanned": 100,
+    "blocks": {
+      "oak_log": {"count": 2, "nearest": [18, 65, 2], "dist": 8.3},
+      "grass_block": {"count": 40, "nearest": [9, 64, 0], "dist": 1.0}
+    }
+  },
+  "blocks": [
+    {"name": "oak_log", "pos": [18, 65, 2], "dist": 8.3, "properties": {"axis": "y"}},
+    {"name": "oak_log", "pos": [18, 66, 2], "dist": 8.5}
+  ],
+  "entities": [
+    {"id": 7, "type": "hostile", "name": "zombie", "pos": [12.5, 64.0, 3.5], "dist": 2.5}
+  ],
+  "types_requested": ["grass_block", "oak_log"],
+  "scan_ms": 42
+}

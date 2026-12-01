@@ -1,0 +1,68 @@
+{
+  "seed": 42,
+  "completed_only": true,
+  "success_only": true,
+  "roles": [
+    "actor"
+  ],
+  "sources": [
+    "runs\\actor_story_clean\\mock_story_318.jsonl",
+    "runs\\actor_story_clean\\mock_story_312.jsonl",
+    "runs\\actor_story_clean\\mock_story_319.jsonl",
+    "runs\\actor_story_clean\\mock_story_345.jsonl",
+    "runs\\actor_story_clean\\mock_story_334.jsonl",
+    "runs\\actor_story_clean\\mock_story_333.jsonl",
+    "runs\\actor_story_clean\\mock_story_339.jsonl",
+    "runs\\actor_story_clean\\mock_story_320.jsonl",
+    "runs\\actor_story_clean\\mock_story_313.jsonl",
+    "runs\\actor_story_clean\\mock_story_341.jsonl",
+    "runs\\actor_story_clean\\mock_story_330.jsonl",
+    "runs\\actor_story_clean\\mock_story_337.jsonl",
+    "runs\\actor_story_clean\\mock_story_332.jsonl",
+    "runs\\actor_story_clean\\mock_story_327.jsonl",
+    "runs\\actor_story_clean\\mock_story_321.jsonl",
+    "runs\\actor_story_clean\\mock_story_343.jsonl",
+    "runs\\actor_story_clean\\mock_story_344.jsonl",
+    "runs\\actor_story_clean\\mock_story_335.jsonl",
+    "runs\\actor_story_clean\\mock_story_322.jsonl",
+    "runs\\actor_story_clean\\mock_story_331.jsonl",
+    "runs\\actor_story_clean\\mock_story_329.jsonl",
+    "runs\\actor_story_clean\\mock_story_340.jsonl",
+    "runs\\actor_story_clean\\mock_story_346.jsonl",
+    "runs\\actor_story_clean\\mock_story_338.jsonl",
+    "runs\\actor_story_clean\\mock_story_328.jsonl",
+    "runs\\actor_story_clean\\mock_story_325.jsonl",
+    "runs\\actor_story_clean\\mock_story_348.jsonl",
+    "runs\\actor_story_clean\\mock_story_342.jsonl",
+    "runs\\actor_story_clean\\mock_story_311.jsonl",
+    "runs\\actor_story_clean\\mock_story_301.jsonl",
+    "runs\\actor_story_clean\\mock_story_347.jsonl",
+    "runs\\actor_story_clean\\mock_story_336.jsonl",
+    "runs\\actor_story_clean\\mock_story_314.jsonl",
+    "runs\\actor_story_clean\\mock_story_315.jsonl",
+    "runs\\actor_story_clean\\mock_story_317.jsonl",
+    "runs\\actor_story_clean\\mock_story_323.jsonl",
+    "runs\\actor_story_clean\\mock_story_324.jsonl",
+    "runs\\actor_story_clean\\mock_story_326.jsonl",
+    "runs\\actor_story_clean\\mock_story_310.jsonl",
+    "runs\\actor_story_clean\\mock_story_316.jsonl",
+    "runs\\actor_story_clean\\mock_story_349.jsonl"
+  ],
+  "skipped": {
+    "incomplete": 0,
+    "failed": 0,
+    "empty_actor": 0,
+    "ungrounded": 0,
+    "grounded_injected": 5071
+  },
+  "actor": {
+    "train": {
+      "episodes": 33,
+      "examples": 8819
+    },
+    "valid": {
+      "episodes": 8,
+      "examples": 2141
+    }
+  }
+}

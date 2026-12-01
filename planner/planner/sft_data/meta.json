@@ -1,0 +1,6 @@
+{
+  "n_total": 149,
+  "n_train": 127,
+  "n_valid": 22,
+  "format": "tripartite.train_split planner chat"
+}

@@ -1,0 +1,57 @@
+{
+  "seed": 42,
+  "completed_only": true,
+  "success_only": true,
+  "roles": [
+    "actor"
+  ],
+  "sources": [
+    "runs\\actor_obsidian_clean\\mock_obsidian_219.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_214.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_210.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_226.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_222.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_206.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_205.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_212.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_211.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_215.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_209.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_225.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_229.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_221.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_216.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_227.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_201.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_213.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_218.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_202.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_217.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_228.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_204.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_224.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_207.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_208.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_223.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_200.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_203.jsonl",
+    "runs\\actor_obsidian_clean\\mock_obsidian_220.jsonl"
+  ],
+  "skipped": {
+    "incomplete": 0,
+    "failed": 0,
+    "empty_actor": 0,
+    "ungrounded": 0,
+    "grounded_injected": 1330
+  },
+  "actor": {
+    "train": {
+      "episodes": 24,
+      "examples": 3212
+    },
+    "valid": {
+      "episodes": 6,
+      "examples": 808
+    }
+  }
+}

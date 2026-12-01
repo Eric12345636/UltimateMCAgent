@@ -1,0 +1,14 @@
+{
+  "api": "http://127.0.0.1:18900/api/v1",
+  "username": "Eyjafjalla",
+  "durationSeconds": 600,
+  "maxSteps": 120,
+  "readyTimeoutS": 180,
+  "backend": "api",
+  "outDir": "../../runs/harness_local",
+  "rules": "../../RULES.md",
+  "largeIsland": true,
+  "model": {
+    "policy": "rules"
+  }
+}

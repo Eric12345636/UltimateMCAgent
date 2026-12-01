@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tripartite/subgoal/v1",
+  "title": "subgoal/v1",
+  "type": "object",
+  "required": ["schema", "subgoal_id", "rev", "parent", "intent", "target", "done_when", "fail_when", "budget"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "subgoal/v1" },
+    "subgoal_id": { "type": "string", "minLength": 1 },
+    "rev": { "type": "integer", "minimum": 0 },
+    "parent": {
+      "type": "object",
+      "required": ["type", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["advancement", "item", "custom"] },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "intent": {
+      "enum": ["obtain", "reach", "mine", "defeat", "survive", "interact", "explore", "wait"]
+    },
+    "target": { "type": "object", "required": ["kind"] },
+    "done_when": { "type": "object", "minProperties": 1 },
+    "fail_when": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": ["dead", "timeout", "no_progress", "max_actions", "unreachable", "missing_precondition", "interrupted_severe"]
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": ["timeout_s", "no_progress_s"],
+      "additionalProperties": false,
+      "properties": {
+        "timeout_s": { "type": "number", "exclusiveMinimum": 0 },
+        "no_progress_s": { "type": "number", "exclusiveMinimum": 0 },
+        "max_actions": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowed_actions": { "type": "array", "items": { "type": "string" } },
+        "prefer": { "type": "array", "items": { "type": "string" } },
+        "avoid": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string", "maxLength": 400 }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issued_at": { "type": "string" },
+        "reason": { "type": "string", "maxLength": 400 }
+      }
+    }
+  }
+}
