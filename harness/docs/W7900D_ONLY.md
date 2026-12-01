@@ -3,9 +3,7 @@
 代码在：`https://github.com/laisweet/UltimateMCAgent`  
 分支：`harness-syncraft-w7900d`  
 
-直连 GitHub 慢时，**一律用镜像**（下面默认镜像；若某镜像挂了，换附录备用）。
-
-准备好：offline 密码、角色名 `Eyjafjalla`。
+直连 GitHub 慢时，**一律用镜像**。准备好：offline 密码、角色名 `Eyjafjalla`。
 
 ---
 
@@ -15,7 +13,6 @@
 sudo -i
 cd ~
 
-# 默认镜像（gitclone）
 git clone -b harness-syncraft-w7900d --depth 1 \
   https://gitclone.com/github.com/laisweet/UltimateMCAgent.git mc-agent
 
@@ -23,28 +20,50 @@ cd ~/mc-agent
 ls harness actor planner perceiver tripartite RULES.md mc-agent-api
 ```
 
-若报错/超时，依次试：
+超时备用：
 
 ```bash
-# 备用 1
 git clone -b harness-syncraft-w7900d --depth 1 \
   https://ghfast.top/https://github.com/laisweet/UltimateMCAgent.git mc-agent
+```
 
-# 备用 2
+或：
+
+```bash
 git clone -b harness-syncraft-w7900d --depth 1 \
   https://gh-proxy.com/https://github.com/laisweet/UltimateMCAgent.git mc-agent
 ```
 
 ---
 
-## 2. npm 走国内源并安装
+## 2. 安装 Node.js / npm（解决 `npm: not found`）
 
 ```bash
+command -v node || true
+command -v npm || true
+node -v 2>/dev/null || true
+npm -v 2>/dev/null || true
+```
+
+若没有 `npm` / `node`，用 apt（**不依赖 GitHub**）：
+
+```bash
+sudo apt-get update
+sudo apt-get install -y nodejs npm
+hash -r
 node -v
 npm -v
-cd ~/mc-agent/mc-agent-api
+```
 
-# 本项目目录使用 npmmirror（不改全局也行）
+期望：`node -v` 显示 **v18 或更高**。  
+若仍是 v12 等过旧版本，做文末「附录 B」装 Node 20。
+
+---
+
+## 3. 用国内 npm 源装依赖并写配置
+
+```bash
+cd ~/mc-agent/mc-agent-api
 npm install --registry=https://registry.npmmirror.com
 
 cp config.syncraft.example.json config.json
@@ -74,7 +93,7 @@ getent hosts syncraft.ericzh.xyz || ping -c 2 syncraft.ericzh.xyz
 
 ---
 
-## 3. 启动 mc-agent-api
+## 4. 启动 mc-agent-api
 
 ```bash
 cd ~/mc-agent/mc-agent-api
@@ -97,7 +116,7 @@ curl -sS -m 5 -o /dev/null -w "%{http_code}\n" http://127.0.0.1:18900/api/v1/sta
 
 ---
 
-## 4. 启动 Harness
+## 5. 启动 Harness
 
 ```bash
 cd ~/mc-agent
@@ -118,7 +137,7 @@ python3 -m harness harness/examples/competition.w7900d.syncraft.json --allow-any
 
 ---
 
-## 5. 验收
+## 6. 验收
 
 ```bash
 tmux ls
@@ -127,23 +146,28 @@ ls -lt ~/mc-agent/runs/harness_w7900d/
 
 ---
 
-## 更新代码（也走镜像）
-
-```bash
-cd ~/mc-agent
-git remote set-url origin https://gitclone.com/github.com/laisweet/UltimateMCAgent.git
-git fetch origin
-git checkout harness-syncraft-w7900d
-git pull --ff-only origin harness-syncraft-w7900d
-```
-
----
-
-## 附录：镜像速查
+## 附录 A：镜像速查
 
 | 用途 | 地址 |
 |---|---|
-| git 默认 | `https://gitclone.com/github.com/laisweet/UltimateMCAgent.git` |
+| git | `https://gitclone.com/github.com/laisweet/UltimateMCAgent.git` |
 | git 备用 | `https://ghfast.top/https://github.com/laisweet/UltimateMCAgent.git` |
-| git 备用 | `https://gh-proxy.com/https://github.com/laisweet/UltimateMCAgent.git` |
 | npm | `https://registry.npmmirror.com` |
+
+## 附录 B：apt 的 Node 过旧时（装 Node 20，走 npmmirror）
+
+```bash
+cd /tmp
+curl -fsSL -o node-v20.18.1-linux-x64.tar.xz \
+  https://npmmirror.com/mirrors/node/v20.18.1/node-v20.18.1-linux-x64.tar.xz
+sudo mkdir -p /usr/local/lib/nodejs
+sudo tar -xJf node-v20.18.1-linux-x64.tar.xz -C /usr/local/lib/nodejs
+sudo ln -sf /usr/local/lib/nodejs/node-v20.18.1-linux-x64/bin/node /usr/local/bin/node
+sudo ln -sf /usr/local/lib/nodejs/node-v20.18.1-linux-x64/bin/npm /usr/local/bin/npm
+sudo ln -sf /usr/local/lib/nodejs/node-v20.18.1-linux-x64/bin/npx /usr/local/bin/npx
+hash -r
+node -v
+npm -v
+```
+
+然后再从 **第 3 步** `npm install` 继续。
