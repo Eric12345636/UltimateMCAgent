@@ -1,0 +1,22 @@
+{
+  "http": {
+    "host": "127.0.0.1",
+    "port": 18900
+  },
+  "minecraft": {
+    "host": "syncraft.ericzh.xyz",
+    "port": 25565,
+    "version": "1.21.11"
+  },
+  "auth": {
+    "type": "offline",
+    "password": "CHANGE_ME",
+    "allowedUsers": [
+      "Eyjafjalla",
+      "Agent_1"
+    ]
+  },
+  "readiness": {
+    "type": "direct"
+  }
+}

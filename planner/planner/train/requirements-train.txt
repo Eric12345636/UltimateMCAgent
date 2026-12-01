@@ -1,0 +1,9 @@
+# Use Python 3.10–3.12 + CUDA. Python 3.14 is fine for rules/synth/tests only.
+torch>=2.2
+transformers>=4.44
+datasets>=2.20
+peft>=0.12
+trl>=0.9
+accelerate>=0.33
+sentencepiece
+protobuf

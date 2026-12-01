@@ -1,0 +1,17 @@
+{
+  "schema": "progress/v1",
+  "rev": 2,
+  "focus": { "type": "advancement", "id": "story/iron_tools" },
+  "completed_advancements": ["story/root"],
+  "inventory_key": { "oak_log": 0, "crafting_table": 1, "cobblestone": 0 },
+  "deps": {
+    "have_crafting_table": true,
+    "have_stone_pickaxe": false,
+    "have_furnace": false,
+    "have_iron_ingot": false
+  },
+  "last_report": { "subgoal_id": "sg_example_1", "status": "done", "code": null },
+  "failures": [],
+  "resource_hints": ["oak_log", "stone"],
+  "budget": { "elapsed_s": 920 }
+}

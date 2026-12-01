@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tripartite/subgoal_report/v1",
+  "title": "subgoal_report/v1",
+  "type": "object",
+  "required": ["schema", "subgoal_id", "rev", "status", "code"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "subgoal_report/v1" },
+    "subgoal_id": { "type": "string", "minLength": 1 },
+    "rev": { "type": "integer", "minimum": 0 },
+    "status": { "enum": ["done", "failed", "blocked", "cancelled", "running"] },
+    "code": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "dead", "timeout", "no_progress", "max_actions",
+        "missing_tool", "missing_ingredients", "path_not_found", "unreachable",
+        "protected_region", "api_error", "missing_precondition",
+        "interrupted_severe", "cancelled"
+      ]
+    },
+    "detail": { "type": "object" },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "health": { "type": "number" },
+        "food": { "type": "number" },
+        "pos": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "number" }
+        },
+        "dim": { "type": "string" }
+      }
+    }
+  }
+}

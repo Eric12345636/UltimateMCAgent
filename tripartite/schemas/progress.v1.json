@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tripartite/progress/v1",
+  "title": "progress/v1",
+  "type": "object",
+  "required": ["schema", "rev", "focus", "completed_advancements", "inventory_key", "deps", "last_report", "failures", "resource_hints", "budget"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "progress/v1" },
+    "rev": { "type": "integer", "minimum": 0 },
+    "focus": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "enum": ["advancement", "item", "custom"] },
+        "id": { "type": "string" }
+      }
+    },
+    "completed_advancements": { "type": "array", "items": { "type": "string" } },
+    "inventory_key": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "deps": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" }
+    },
+    "last_report": {
+      "type": ["object", "null"],
+      "properties": {
+        "subgoal_id": { "type": "string" },
+        "status": { "type": "string" },
+        "code": { "type": ["string", "null"] }
+      }
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node", "code", "count"],
+        "properties": {
+          "node": { "type": "string" },
+          "code": { "type": "string" },
+          "count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "resource_hints": { "type": "array", "items": { "type": "string" } },
+    "budget": { "type": "object" }
+  }
+}

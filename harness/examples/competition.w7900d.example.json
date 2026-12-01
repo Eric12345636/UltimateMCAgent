@@ -1,0 +1,17 @@
+{
+  "api": "https://<裁判公布>/api/v1",
+  "username": "<皮肤站正式角色名>",
+  "durationSeconds": 28800,
+  "maxSteps": 20000,
+  "readyTimeoutS": 300,
+  "backend": "api",
+  "outDir": "runs/harness_compete",
+  "rules": "RULES.md",
+  "largeIsland": true,
+  "model": {
+    "policy": "model",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "model": "mc-14b",
+    "apiKey": "EMPTY"
+  }
+}

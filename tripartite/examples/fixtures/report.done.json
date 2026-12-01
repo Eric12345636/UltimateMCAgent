@@ -1,0 +1,9 @@
+{
+  "schema": "subgoal_report/v1",
+  "subgoal_id": "sg_example_1",
+  "rev": 0,
+  "status": "done",
+  "code": null,
+  "detail": { "elapsed_s": 38.2, "actions": 11, "final_inventory_delta": { "crafting_table": 1 } },
+  "snapshot": { "health": 18, "food": 16, "pos": [12.3, 64.0, -4.1], "dim": "overworld" }
+}

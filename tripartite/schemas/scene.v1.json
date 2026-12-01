@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tripartite/scene/v1",
+  "title": "scene/v1",
+  "type": "object",
+  "required": ["schema", "rev", "updated_at", "freshness", "self", "inventory", "threat", "pois", "candidates", "memory"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "scene/v1" },
+    "rev": { "type": "integer", "minimum": 0 },
+    "updated_at": { "type": "string", "minLength": 1 },
+    "freshness": {
+      "type": "object",
+      "required": ["stale"],
+      "properties": {
+        "full_perceive_at": { "type": ["string", "null"] },
+        "patch_at": { "type": ["string", "null"] },
+        "stale": { "type": "boolean" }
+      }
+    },
+    "self": { "type": "object" },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "threat": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": { "enum": ["safe", "warn", "danger"] },
+        "nearest": { "type": ["object", "null"] }
+      }
+    },
+    "pois": { "type": "array", "items": { "type": "object" } },
+    "candidates": {
+      "type": "object",
+      "required": ["blocks", "entities", "recipes"],
+      "properties": {
+        "blocks": { "type": "array" },
+        "entities": { "type": "array" },
+        "recipes": { "type": "array" }
+      }
+    },
+    "memory": { "type": "object" }
+  }
+}

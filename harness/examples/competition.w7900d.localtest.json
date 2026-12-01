@@ -1,0 +1,17 @@
+{
+  "api": "http://127.0.0.1:18900/api/v1",
+  "username": "Eyjafjalla",
+  "durationSeconds": 900,
+  "maxSteps": 200,
+  "readyTimeoutS": 300,
+  "backend": "api",
+  "outDir": "runs/harness_w7900d",
+  "rules": "RULES.md",
+  "largeIsland": true,
+  "model": {
+    "policy": "rules",
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "model": "mc-14b",
+    "apiKey": "EMPTY"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "api": "http://127.0.0.1:18900/api/v1",
+  "backend": "mock",
+  "durationSeconds": 120,
+  "maxSteps": 60,
+  "outDir": "../../runs/harness_mock",
+  "model": {
+    "policy": "rules"
+  }
+}
