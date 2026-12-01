@@ -1,9 +1,9 @@
 {
-  "api": "https://REPLACE_JUDGE_API/api/v1",
+  "api": "https://mc-api.windywindie.top/api/v1",
   "username": "Eyjafjalla",
   "durationSeconds": 28800,
   "maxSteps": 50000,
-  "readyTimeoutS": 300,
+  "readyTimeoutS": 600,
   "backend": "api",
   "outDir": "runs/harness_formal",
   "rules": "RULES.md",

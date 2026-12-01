@@ -153,32 +153,10 @@ ls -lt ~/mc-agent/runs/harness_w7900d/
 
 ## 7. 正式赛（Bot = Eyjafjalla）
 
-裁判公布 HTTPS `api` 后，卡机**不必**再自建连 syncraft 的 API；Harness 直连裁判。
+逐步指令见：**[FORMAL_COMPETE.md](FORMAL_COMPETE.md)**  
 
-```bash
-cd ~/mc-agent
-cp harness/examples/competition.formal.example.json my_formal.json
-nano my_formal.json
-```
-
-只改 `"api"` 为裁判地址；`"username"` 保持 `Eyjafjalla`。保存退出。
-
-```bash
-cd ~/mc-agent
-tmux new -s harness-compete
-```
-
-tmux 内：
-
-```bash
-cd ~/mc-agent
-export PYTHONPATH="$HOME/mc-agent:$HOME/mc-agent/planner"
-export MC_AGENT_USER='Eyjafjalla'
-export MC_AGENT_PASSWORD='皮肤站密码'
-python3 -m harness my_formal.json
-```
-
-正式赛**不要**加 `--allow-any-gamemode`（需 `ready` 且 `survival`）。
+默认 API：`https://mc-api.windywindie.top/api/v1`（与 `mc-agent-api/examples/competition.config.example.json` 一致）。  
+正式赛**不要**加 `--allow-any-gamemode`，**不要**再开本地 syncraft 的 `mc-api`。
 
 ---
 
